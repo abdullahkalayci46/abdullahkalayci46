@@ -11,7 +11,7 @@ I'm a computer engineer in Warsaw building web products end to end, from the dat
   <a href="https://polonyauzmanim.pl"><img src="assets/project-polonyauzmanim.svg" width="49%" alt="Polonya Uzmanım: residence and company setup advice for Turks in Poland"></a>
 </p>
 
-<img src="assets/journey.svg" width="100%" alt="Work: Founder, Kalayci Consulting, Feb 2025 to now. Immigration Specialist, Kalayci Consulting, Mar 2026 to now. Consultant, Star Education, Oct 2020 to Feb 2026. Web Programmer (internship), Poland-Turkey Businessmen's Association, Mar to Sep 2020. Education: Master of Laws (LLM), Uniwersytet VIZJA, 2025 to 2030. Bachelor's degree in Computer Science, Uniwersytet VIZJA, 2019 to 2023.">
+<img src="assets/journey.svg" width="100%" alt="Work: Founder, Kalayci Consulting, Feb 2025 to now. Immigration Specialist, Kalayci Consulting, Mar 2026 to now. Consultant, Star Education, Oct 2020 to Feb 2026. Web Programmer (internship), Poland-Turkey Businessmen's Association, Mar to Sep 2020. Education: Master of Laws (LLM), Uniwersytet VIZJA, 2025 to 2030. Bachelor's degree in Computer Science, Uniwersytet VIZJA, 2019 to 2023. Languages: Turkish (native), Polish (full professional), English (professional).">
 
 <img src="assets/city.svg" width="100%" alt="My last year of GitHub contributions drawn as a city, one building per active day">
 

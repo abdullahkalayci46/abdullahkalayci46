@@ -19,6 +19,7 @@ const EDUCATION = [
   ['Master of Laws (LLM)', 'Uniwersytet VIZJA, Warsaw', 'Mar 2025 – Mar 2030', true],
   ["Bachelor's degree, Computer Science", 'Uniwersytet VIZJA, Warsaw', 'Oct 2019 – Jul 2023'],
 ];
+const LANGUAGES = [['Turkish', 'Native'], ['Polish', 'Full professional'], ['English', 'Professional']];
 const STACK = [
   ['Frontend', ['TypeScript', 'React', 'Next.js', 'Vite', 'Tailwind']],
   ['Backend', ['Node.js', 'Express', 'PostgreSQL', 'Supabase']],
@@ -161,7 +162,7 @@ const out = {};
   out.city = card(900, 432, `${fmt(cal.totalContributions)} contributions in the last year, ${active} active days, longest streak ${streak} days, best day ${best}`, b);
 }
 
-/* ---------- work and education: two tram lines, one stop per entry ---------- */
+/* ---------- work, education, languages: tram lines, one stop per entry ---------- */
 {
   let b = '', y = 52, t = 0;
   const line = (no, title, stops, color) => {
@@ -179,8 +180,18 @@ const out = {};
   };
   line('1', 'Work', WORK, C.lamp);
   line('2', 'Education', EDUCATION, C.glow);
+  // languages run sideways: three stops on one level
+  const violet = '#a99bff';
+  b += rect(40, y - 23, 36, 30, violet, 'rx="5"') + text('3', 52, y - 1, 20, C.bg, { b: true }) + text('Languages', 92, y, 24, C.text, { b: true });
+  y += 48;
+  b += rect(102, y - 3, (LANGUAGES.length - 1) * 270, 6, violet, `opacity=".55" class="in" ${delay(t)}`);
+  LANGUAGES.forEach(([name, level], i) => {
+    const x = 102 + i * 270;
+    b += `<g class="drop" ${delay(t + 0.12 * (i + 1))}><circle cx="${x}" cy="${y}" r="10" fill="${i ? C.bg : violet}" stroke="${violet}" stroke-width="4"/>` + text(name, x - 10, y + 40, 20, C.text, { b: true }) + text(level, x - 10, y + 67, 18, C.dim) + '</g>';
+  });
+  y += 132;
   const say = (l) => l.map(([r, p, d]) => `${r}, ${p}, ${d}`).join('; ');
-  out.journey = card(900, y - 38, `Work: ${say(WORK)}. Education: ${say(EDUCATION)}`, b);
+  out.journey = card(900, y - 38, `Work: ${say(WORK)}. Education: ${say(EDUCATION)}. Languages: ${LANGUAGES.map(([n1, l]) => `${n1} (${l.toLowerCase()})`).join(', ')}`, b);
 }
 
 /* ---------- stack ---------- */
