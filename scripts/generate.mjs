@@ -8,6 +8,17 @@ const LOGIN = 'abdullahkalayci46';
 const NAME = ['ABDULLAH', 'KALAYCI'];
 const TITLE = 'Computer Engineer · Full-Stack Developer';
 const SUB = 'Building MigraAgent in Warsaw';
+// [title, place, dates, still going]
+const WORK = [
+  ['Founder', 'Kalayci Consulting', 'Feb 2025 – now', true],
+  ['Immigration Specialist', 'Kalayci Consulting', 'Mar 2026 – now', true],
+  ['Consultant', 'Star Education', 'Oct 2020 – Feb 2026'],
+  ['Web Programmer, internship', "Poland-Turkey Businessmen's Association", 'Mar 2020 – Sep 2020'],
+];
+const EDUCATION = [
+  ['Master of Laws (LLM)', 'Uniwersytet VIZJA, Warsaw', 'Mar 2025 – Mar 2030', true],
+  ["Bachelor's degree, Computer Science", 'Uniwersytet VIZJA, Warsaw', 'Oct 2019 – Jul 2023'],
+];
 const STACK = [
   ['Frontend', ['TypeScript', 'React', 'Next.js', 'Vite', 'Tailwind']],
   ['Backend', ['Node.js', 'Express', 'PostgreSQL', 'Supabase']],
@@ -148,6 +159,28 @@ const out = {};
   b += big(fmt(cal.totalContributions), 'contributions', 860, 72, true);
   b += big(active, 'active days', 40, 372) + big(streak, 'longest streak', 200, 372) + big(best, 'best day', 390, 372);
   out.city = card(900, 432, `${fmt(cal.totalContributions)} contributions in the last year, ${active} active days, longest streak ${streak} days, best day ${best}`, b);
+}
+
+/* ---------- work and education: two tram lines, one stop per entry ---------- */
+{
+  let b = '', y = 52, t = 0;
+  const line = (no, title, stops, color) => {
+    b += rect(40, y - 23, 36, 30, color, 'rx="5"') + text(no, 52, y - 1, 20, C.bg, { b: true }) + text(title, 92, y, 24, C.text, { b: true });
+    y += 54;
+    b += rect(55, y - 7, 6, (stops.length - 1) * 70, color, `opacity=".55" class="in" ${delay(t)}`);
+    for (const [role, place, dates, now] of stops) {
+      t += 0.12;
+      b += `<g class="drop" ${delay(t)}>` + (now ? `<circle cx="58" cy="${y - 7}" r="17" fill="${color}" opacity=".3" class="tw"/>` : '')
+        + `<circle cx="58" cy="${y - 7}" r="10" fill="${now ? color : C.bg}" stroke="${color}" stroke-width="4"/>`
+        + text(role, 92, y, 20, C.text, { b: true }) + text(place, 92, y + 27, 18, C.dim) + text(dates, 860, y, 18, now ? color : C.dim, { end: true }) + '</g>';
+      y += 70;
+    }
+    y += 22;
+  };
+  line('1', 'Work', WORK, C.lamp);
+  line('2', 'Education', EDUCATION, C.glow);
+  const say = (l) => l.map(([r, p, d]) => `${r}, ${p}, ${d}`).join('; ');
+  out.journey = card(900, y - 38, `Work: ${say(WORK)}. Education: ${say(EDUCATION)}`, b);
 }
 
 /* ---------- stack ---------- */

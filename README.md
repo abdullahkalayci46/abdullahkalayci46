@@ -2,7 +2,7 @@
 
 <img src="assets/header.svg" width="100%" alt="Abdullah Kalayci. Computer Engineer and Full-Stack Developer, building MigraAgent in Warsaw">
 
-I'm a computer engineer in Warsaw building web products end to end, from the database to the interface. Most of my time goes into **MigraAgent**, a multi-tenant CRM for immigration and legal offices. The code is private, but the products are live:
+I'm a computer engineer in Warsaw building web products end to end, from the database to the interface. I also work as an immigration specialist, so I build **MigraAgent**, a CRM for immigration and legal offices, from inside the job it's made for. The code is private, but the products are live:
 
 <p align="center">
   <a href="https://migraagent.com"><img src="assets/project-migraagent.svg" width="49%" alt="MigraAgent: CRM for immigration and legal offices, with an AI assistant"></a>
@@ -10,6 +10,8 @@ I'm a computer engineer in Warsaw building web products end to end, from the dat
   <a href="https://dronla.pl"><img src="assets/project-dronla.svg" width="49%" alt="dronla: professional drone filming services all over Poland"></a>
   <a href="https://polonyauzmanim.pl"><img src="assets/project-polonyauzmanim.svg" width="49%" alt="Polonya Uzmanım: residence and company setup advice for Turks in Poland"></a>
 </p>
+
+<img src="assets/journey.svg" width="100%" alt="Work: Founder, Kalayci Consulting, Feb 2025 to now. Immigration Specialist, Kalayci Consulting, Mar 2026 to now. Consultant, Star Education, Oct 2020 to Feb 2026. Web Programmer (internship), Poland-Turkey Businessmen's Association, Mar to Sep 2020. Education: Master of Laws (LLM), Uniwersytet VIZJA, 2025 to 2030. Bachelor's degree in Computer Science, Uniwersytet VIZJA, 2019 to 2023.">
 
 <img src="assets/city.svg" width="100%" alt="My last year of GitHub contributions drawn as a city, one building per active day">
 
