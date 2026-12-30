@@ -26,18 +26,20 @@ const STACK = [
   ['Data & AI', ['MongoDB', 'Firebase', 'Sanity', 'Gemini']],
   ['Quality', ['Playwright', 'Vitest', 'Docker', 'GH Actions']],
 ];
+const FEATURE = {
+  name: 'MigraAgent', site: 'migraagent.com', tech: 'TypeScript · React · Supabase · PostgreSQL',
+  lines: ['The CRM I build for immigration and', 'legal offices, with an AI assistant.'],
+  stops: ['Documents', 'Filed', 'Fingerprints', 'Decision'],
+};
 const PROJECTS = [
-  { id: 'migraagent', name: 'MigraAgent', site: 'migraagent.com', tech: 'React · Supabase · PostgreSQL',
-    lines: ['CRM for immigration and legal', 'offices, with an AI assistant.'],
-    icon: ['.########.', '.#......#.', '.#..##..#.', '.#.####.#.', '.#..##..#.', '.#......#.', '.#.####.#.', '.#......#.', '.#.##...#.', '.########.'] },
   { id: 'kalayci', name: 'Kalayci Consulting', site: 'kalayciconsulting.pl', tech: 'Next.js · Sanity',
-    lines: ['Multilingual website of a', 'consulting company in Poland.'],
+    lines: ['Multilingual website', 'of a consulting', 'company in Poland.'],
     icon: ['...####...', '...#..#...', '##########', '#........#', '#........#', '####..####', '#..####..#', '#........#', '#........#', '##########'] },
   { id: 'dronla', name: 'dronla', site: 'dronla.pl', tech: 'Next.js · Tailwind',
-    lines: ['Professional drone filming', 'services all over Poland.'],
+    lines: ['Professional drone', 'filming services all', 'over Poland.'],
     icon: ['###....###', '.#......#.', '.##....##.', '..######..', '...####...', '...####...', '..######..', '.##....##.', '.#......#.', '###....###'] },
   { id: 'polonyauzmanim', name: 'Polonya Uzmanım', site: 'polonyauzmanim.pl', tech: 'WordPress',
-    lines: ['Residence and company setup', 'advice for Turks in Poland.'],
+    lines: ['Residence and company', 'setup advice for', 'Turks in Poland.'],
     icon: ['...####...', '..######..', '.###..###.', '.##....##.', '.##....##.', '.###..###.', '..######..', '...####...', '....##....', '....##....'] },
 ];
 
@@ -82,10 +84,12 @@ const CSS = `text{font-family:${MONO}}
 .in{animation:in .6s ease-out backwards}.drop{animation:drop .5s cubic-bezier(.2,1.3,.4,1) backwards}
 .grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.2,1.2,.4,1) backwards}
 .tw{animation:tw 5s ease-in-out infinite}.tram{animation:tram 16s linear infinite}
+.case{animation:case 12s ease-in-out infinite}
 .met{opacity:0;animation:met 9s ease-in infinite}
 @keyframes in{from{opacity:0}}@keyframes drop{from{opacity:0;transform:translateY(-22px)}}
 @keyframes grow{from{transform:scaleY(0)}}@keyframes tw{50%{opacity:.25}}
 @keyframes tram{from{transform:translateX(-460px)}to{transform:translateX(620px)}}
+@keyframes case{0%{transform:translateX(-492px);opacity:0}6%{transform:translateX(-492px);opacity:1}24%,34%{transform:translateX(-246px)}52%,64%{transform:none}84%,94%{transform:translateX(246px);opacity:1}100%{transform:translateX(246px);opacity:0}}
 @keyframes met{0%,86%{opacity:0;transform:none}88%{opacity:1}96%,100%{opacity:0;transform:translate(-190px,95px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}`;
 const card = (w, h, alt, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(alt)}"><title>${esc(alt)}</title><style>${CSS}</style><defs><clipPath id="r"><rect width="${w}" height="${h}" rx="14"/></clipPath></defs><g clip-path="url(#r)">${rect(0, 0, w, h, C.bg)}${body}</g><rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="14" fill="none" stroke="${C.line}"/></svg>\n`;
@@ -210,13 +214,33 @@ const out = {};
 }
 
 /* ---------- projects ---------- */
+{
+  const p = FEATURE;
+  // the MigraAgent mark in pixels: a dot over an M, dark half and gold half
+  const MARK = ['......oo......', '......oo......', '..............', 'ww..........oo', 'www........ooo', 'wwww......oooo', 'ww.ww....oo.oo', 'ww..ww..oo..oo', 'ww...wwoo...oo', 'ww....wo....oo', 'ww..........oo', 'ww..........oo', 'ww..........oo'];
+  let b = '';
+  for (let i = 0; i < 40; i++) b += rect(rnd() * 900, rnd() * 230, 2, 2, '#dfe5ff', rnd() > 0.5 ? `class="tw" ${delay(-rnd() * 5)}` : 'opacity=".45"');
+  MARK.forEach((line, r) => [...line].forEach((c, i) => { if (c !== '.') b += rect(44 + i * 10, 46 + r * 10, 9, 9, c === 'w' ? C.text : C.lamp, `class="drop" ${delay(r * 0.04 + i * 0.02)}`); }));
+  b += text(p.name, 222, 82, 40, C.text, { b: true, t: 0.2 }) + text(p.site, 222, 116, 21, C.lamp, { t: 0.3 });
+  p.lines.forEach((l, i) => { b += text(l, 222, 156 + i * 29, 21, '#c9d0ee', { t: 0.4 }); });
+  // a client's case as a tram line, from paperwork to decision
+  const y = 262, x0 = 60, gap = 246;
+  b += rect(x0, y - 3, gap * (p.stops.length - 1), 6, C.line) + rect(x0, y - 3, gap * 2, 6, C.lamp, 'opacity=".6"');
+  p.stops.forEach((st, i) => {
+    const last = i === p.stops.length - 1;
+    b += `<circle cx="${x0 + i * gap}" cy="${y}" r="10" fill="${i < 3 ? C.lamp : C.bg}" stroke="${last ? C.glow : C.lamp}" stroke-width="4"/>` + text(st, last ? 860 : Math.max(44, x0 + i * gap - st.length * 5.4), y + 40, 18, C.dim, { end: last });
+  });
+  b += `<g class="case">${[0, 1].map((i) => rect(504 + i * 50, y - 25, 47, 13, '#ffd23f') + rect(504 + i * 50, y - 12, 47, 7, '#d8343f') + [0, 1, 2, 3].map((k) => rect(508 + i * 50 + k * 11, y - 22, 7, 7, '#1b2350')).join('')).join('')}${rect(550, y - 18, 5, 9, '#8a2530')}</g>`;
+  b += text(p.tech, 44, 350, 18, C.dim);
+  out['feature-migraagent'] = card(900, 380, `${p.name} (${p.site}): ${p.lines.join(' ')} ${p.tech}`, b);
+}
 for (const p of PROJECTS) {
   let b = '';
-  p.icon.forEach((line, r) => [...line].forEach((c, i) => { if (c === '#') b += rect(28 + i * 6, 28 + r * 6, 5, 5, ramp(1 - r / 12), `class="drop" ${delay(r * 0.05)}`); }));
-  b += text(p.name, 106, 56, 22, C.text, { b: true }) + text(p.site, 106, 83, 18, C.lamp);
-  p.lines.forEach((l, i) => { b += text(l, 28, 126 + i * 27, 19, '#c9d0ee'); });
-  b += text(p.tech, 28, 198, 18, C.dim);
-  out[`project-${p.id}`] = card(444, 226, `${p.name} (${p.site}): ${p.lines.join(' ')} ${p.tech}`, b);
+  p.icon.forEach((line, r) => [...line].forEach((c, i) => { if (c === '#') b += rect(24 + i * 6, 26 + r * 6, 5, 5, ramp(1 - r / 12), `class="drop" ${delay(r * 0.05)}`); }));
+  b += text(p.name, 24, 122, 20, C.text, { b: true }) + text(p.site, 24, 148, 18, C.lamp);
+  p.lines.forEach((l, i) => { b += text(l, 24, 186 + i * 26, 19, '#c9d0ee'); });
+  b += text(p.tech, 24, 278, 18, C.dim);
+  out[`card-${p.id}`] = card(290, 304, `${p.name} (${p.site}): ${p.lines.join(' ')} ${p.tech}`, b);
 }
 
 mkdirSync('assets', { recursive: true });
